@@ -350,7 +350,7 @@
   </footer>
 </div>
 
-<script src="monitor.js?v=20261126"></script>
+<script src="monitor.js?v=20261204"></script>
 <script>
 (function(){
   "use strict";
@@ -521,10 +521,11 @@
     txt("sysmeta", "Ubuntu"+(oa!==null&&oa!==undefined?" · checked "+fmtAge(oa)+" ago":""));
 
     drawCharts(d);
+    if(clusterJobs) clusterJobs.updateTok(d);
   }
 
+  var clusterJobs = startClusterJobs({pollTok: false});
   startMonitor(SRC, render);
-  startClusterJobs();
   masonry();
   startVisitors();
   startCamera();

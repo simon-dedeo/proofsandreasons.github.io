@@ -742,10 +742,10 @@ function startCamera(){
 function startClusterJobs(opts){
   opts=opts||{};
   var JOBS_SRC="https://photos.proofsandreasons.io/akdeniz/jobs.json";
-  var TOK_SRC="https://photos.proofsandreasons.io/wright/metrics.json";
+  var TOK_SRC="https://photos.proofsandreasons.io/akdeniz/metrics.json";
   var JOBS_STALE_S=1200;     // four missed polls
   var lastJobs=null, lastTokDoc=null, tokRange="24h", tokPicked=false;
-  var TOK_NAMES={wright:"wright", deltaai:"DeltaAI", orchard:"ORCHARD", nrp:"NRP"};
+  var TOK_NAMES={akdeniz:"akdeniz", wright:"wright", deltaai:"DeltaAI", orchard:"ORCHARD", nrp:"NRP"};
   // "2026-01-01" -> "1 Jan". Parsed by hand rather than via Date, which would
   // read a bare ISO date as UTC and shift it a day west of here.
   function monthDay(iso){
@@ -829,7 +829,7 @@ function startClusterJobs(opts){
       // Neither recovers until someone logs in again.
       if(c.ok===false){
         note.push("<div style='color:var(--warn)'>"+esc(c.name)+": "+(c.err_kind==="session"
-          ? "the login on wright has lapsed &mdash; run <b>ncsa-login --on wright</b> and approve the Duo push"
+          ? "the login on akdeniz has lapsed &mdash; run <b>ncsa-login --on akdeniz.lan.cmu.edu &lt;passcode&gt;</b>"
           : c.err_kind==="auth"
           ? "the Google login on akdeniz has lapsed &mdash; run <b>gcloud auth login</b> there"
           : c.err_kind==="jump"||c.err_kind==="timeout" ? "the login node could not be reached; showing the previous numbers"
@@ -854,8 +854,8 @@ function startClusterJobs(opts){
     var hasLive=tk.total!==null&&tk.total!==undefined;
     txt("toknow", hasLive ? Math.round(tk.total).toLocaleString() : "—");
     txt("tokmeta", tk.servers ? tk.servers+" server"+(tk.servers===1?"":"s") : (hasLive?"idle":""));
-    var by=tk.by||{}, order=["wright","deltaai","orchard","nrp"].concat(
-      Object.keys(by).filter(function(k){ return ["wright","deltaai","orchard","nrp"].indexOf(k)<0; }));
+    var by=tk.by||{}, order=["akdeniz","wright","deltaai","orchard","nrp"].concat(
+      Object.keys(by).filter(function(k){ return ["akdeniz","wright","deltaai","orchard","nrp"].indexOf(k)<0; }));
     var parts=order.filter(function(k){ return by[k]>0; }).map(function(k){
       var v=by[k];
       return "<b>"+esc(TOK_NAMES[k]||k)+"</b> "+(v>=1000?(v/1000).toFixed(v>=10000?1:1)+"k":v);
