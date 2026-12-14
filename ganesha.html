@@ -346,7 +346,7 @@
          shows, because the data it counts is served from here. Unique IPs,
          VPN/scanner/bot traffic removed upstream (akdeniz-access-stats.py). -->
     <div class="card">
-      <div class="h5"><span>Visitors</span><span class="note">all&#8209;time &middot; excl. CMU, VPN, bots &middot;
+      <div class="h5"><span>Visitors</span><span class="note">all&#8209;time &middot; excl. CMU, Pgh, VPN, bots &middot;
         <a href="https://photos.proofsandreasons.io/akdeniz/visitors.html" style="color:var(--sky);text-decoration:none" title="The most recent 1000 visitors with address, place and network (CMU network only)">who &rarr;</a></span></div>
       <a href="https://photos.proofsandreasons.io/akdeniz/visitors.html" style="color:inherit;text-decoration:none" title="The most recent 1000 visitors with address, place and network (CMU network only)">
       <div class="big"><span id="axtotal">&mdash;</span><span class="u">unique IPs</span></div></a>
@@ -596,8 +596,9 @@
     txt("webby1", fmtBytes(h1.bytes)); txt("webby24", fmtBytes(h24.bytes));
     txt("webips", (h1.unique_ips!==undefined?h1.unique_ips:"—")+" / "+(h24.unique_ips!==undefined?h24.unique_ips:"—"));
     txt("weberr", (h24.s4!==undefined?h24.s4+" / "+h24.s5:"—"));
-    var CLS=[["skyline","skyline images","var(--s1)"],["reddit","reddit archive","var(--s2)"],["telemetry","host telemetry","var(--s3)"],
-             ["dunmoyle","Dunmoyle feeds","#8a97b0"],["other","other","#5b6577"]];
+    var CLS=[["baker_porter","Baker-Porter","#f472b6"],["proofs","proof graphs","#a78bfa"],["random","random bits API","#34d399"],
+             ["skyline","skyline images","var(--s1)"],["telemetry","host telemetry","var(--s3)"],["reddit","reddit archive","var(--s2)"],
+             ["lesswrong","lesswrong","#60a5fa"],["dunmoyle","Dunmoyle feeds","#8a97b0"],["other","other","#5b6577"]];
     var cls=h24.classes||{}, tot=0; Object.keys(cls).forEach(function(k){ tot+=cls[k]; });
     document.getElementById("webstrip").innerHTML=tot?CLS.filter(function(c){ return cls[c[0]]; }).map(function(c){
       return "<i style='width:"+(100*cls[c[0]]/tot).toFixed(2)+"%;background:"+c[2]+"' title='"+c[1]+": "+cls[c[0]]+"'></i>"; }).join(""):"";
