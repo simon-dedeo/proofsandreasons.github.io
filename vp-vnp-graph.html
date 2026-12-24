@@ -508,6 +508,7 @@ Verification checks and archives live on the <a href="/vp-vnp-oleans.html">compi
 </div>
 <div id="tip" hidden></div>
 
+<script src="host-pick.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
 (function(){
@@ -523,7 +524,7 @@ function labelOf(name){ var p = name.split('.'); return p.length > 1 ? p.slice(-
 function kgroup(k){ return (k === 0 || k === 1) ? 0 : (k === 4 || k === 6 || k === 7) ? 2 : (k === 9 || k === 10) ? 3 : 1; }
 function kfill(k){ return 'var(' + KG[kgroup(k)][1] + ')'; }
 function hex(s){ return Array.prototype.map.call(new TextEncoder().encode(s), function(b){ return (b < 16 ? '0' : '') + b.toString(16); }).join(''); }
-function loadScript(url){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = url; s.async = true; s.onload = function(){ res(); }; s.onerror = function(){ rej(new Error('could not load ' + url)); }; document.head.appendChild(s); }); }
+function loadScript(url){ return PR_HOST.ready(function(){ return new Promise(function(res, rej){ var u = PR_HOST.url(url), s = document.createElement('script'); s.src = u; s.async = true; s.onload = function(){ res(); }; s.onerror = function(){ rej(new Error('could not load ' + u)); }; document.head.appendChild(s); }); }); }
 var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 var CFG = {

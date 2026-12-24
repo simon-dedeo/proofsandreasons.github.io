@@ -318,6 +318,7 @@ R/deps/LeanSearchClient:R/deps/plausible:R/deps/mathlib:R/lib:T/lib/lean</pre>
 </section>
 
 </div>
+<script src="host-pick.js"></script>
 <script>
 // Replay progress, written every three minutes by the machine running it.
 (function(){
@@ -352,7 +353,10 @@ R/deps/LeanSearchClient:R/deps/plausible:R/deps/mathlib:R/lib:T/lib/lean</pre>
       .then(function(d){ if (draw(d)) setTimeout(load, 60000); })
       .catch(function(){ setTimeout(load, 120000); });
   }
-  load();
+  PR_HOST.ready(function(origin){
+    URL = origin + '/wright/alp-replay.json';
+    load();
+  });
 })();
 </script>
 </body>

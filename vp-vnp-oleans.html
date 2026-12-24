@@ -343,6 +343,7 @@ for f in openai-vp-vnp-oleans-*.tar.gz; do tar -xzf $f; done</pre>
 </section>
 
 </div>
+<script src="host-pick.js"></script>
 <script>
 // Live status polling for BOTH Anthropic and OpenAI #379 verification & lean4export runs.
 (function(){
@@ -375,8 +376,8 @@ for f in openai-vp-vnp-oleans-*.tar.gz; do tar -xzf $f; done</pre>
 
   // Anthropic poller
   function loadAnt(){
-    var BASE = 'https://photos.proofsandreasons.io/vp-vnp-oleans/';
-    fetch('https://photos.proofsandreasons.io/wright/vp-vnp-replay.json', {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    var BASE = PR_HOST.url('https://photos.proofsandreasons.io/vp-vnp-oleans/');
+    fetch(PR_HOST.url('https://photos.proofsandreasons.io/wright/vp-vnp-replay.json'), {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
       var bad = (d.failed || 0) + (d.crashed || 0);
       var st = $('ant-rp-state');
       st.textContent = n(d.passed) + ' / ' + n(d.total_modules) + (bad ? ' (' + bad + ' failed)' : ' passed');
@@ -395,8 +396,8 @@ for f in openai-vp-vnp-oleans-*.tar.gz; do tar -xzf $f; done</pre>
 
   // OpenAI poller
   function loadOai(){
-    var BASE = 'https://photos.proofsandreasons.io/openai-vp-vnp-oleans/';
-    fetch('https://photos.proofsandreasons.io/wright/openai-vp-vnp-replay.json', {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    var BASE = PR_HOST.url('https://photos.proofsandreasons.io/openai-vp-vnp-oleans/');
+    fetch(PR_HOST.url('https://photos.proofsandreasons.io/wright/openai-vp-vnp-replay.json'), {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
       var bad = (d.failed || 0) + (d.crashed || 0);
       var st = $('oai-rp-state');
       st.textContent = n(d.passed) + ' / ' + n(d.total_modules) + (bad ? ' (' + bad + ' failed)' : (d.remaining === 0 ? ' passed' : ' running'));
@@ -425,8 +426,10 @@ for f in openai-vp-vnp-oleans-*.tar.gz; do tar -xzf $f; done</pre>
     }).catch(function(){ setTimeout(loadOai, 45000); });
   }
 
-  loadAnt();
-  loadOai();
+  PR_HOST.ready(function(){
+    loadAnt();
+    loadOai();
+  });
 })();
 </script>
 </body>

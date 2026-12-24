@@ -564,8 +564,15 @@ function hxAttackers(s){
 // said to be so. A sample only becomes "the last good one" once render() has
 // returned. One request at a time, each with a deadline, and a response older
 // than what is already shown is dropped.
+function _prReady(fn){
+  if(window.PR_HOST && typeof window.PR_HOST.ready === "function") window.PR_HOST.ready(fn);
+  else fn("https://photos.proofsandreasons.io");
+}
+function _prUrl(u){
+  return (window.PR_HOST && typeof window.PR_HOST.url === "function") ? window.PR_HOST.url(u) : u;
+}
 function startMonitor(src, render){
-  var last=null, broken=false, busy=false, STALE_S=120, DEAD_S=600;
+  var last=null, broken=false, busy=false, STALE_S=120, DEAD_S=600, resolvedSrc=src;
   function mark(){
     if(!last || broken) return;
     var age=Math.max(0,Math.round(Date.now()/1000-last.ts));
@@ -576,7 +583,7 @@ function startMonitor(src, render){
     if(busy) return;
     busy=true;
     var ctl=new AbortController(), timer=setTimeout(function(){ ctl.abort(); }, 20000), drawing=false;
-    fetch(src,{cache:"no-store", signal:ctl.signal})
+    fetch(resolvedSrc,{cache:"no-store", signal:ctl.signal})
       .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
       .then(function(d){
         if(!d || typeof d.ts!=="number" || !Array.isArray(d.history)) throw new Error("not a metrics document");
@@ -598,9 +605,12 @@ function startMonitor(src, render){
       })
       .then(function(){ clearTimeout(timer); busy=false; });
   }
-  tick();
-  setInterval(tick, 30000);
-  setInterval(mark, 1000);
+  _prReady(function(){
+    resolvedSrc=_prUrl(src);
+    tick();
+    setInterval(tick, 30000);
+    setInterval(mark, 1000);
+  });
 }
 
 // ---------- masonry ----------
@@ -662,7 +672,7 @@ function startVisitors(){
       txt("axts", [d.since?"since "+d.since:"", d.updated?"updated "+d.updated:""].filter(Boolean).join(" · "));
     }).catch(function(){ txt("axts","stats unavailable"); });
   }
-  refresh(); setInterval(refresh,60000);
+  _prReady(function(origin){ AX=origin+"/akdeniz/access-stats.json"; refresh(); setInterval(refresh,60000); });
 }
 
 // ---------- server room ----------
@@ -728,8 +738,11 @@ function startCamera(){
   [].forEach.call(document.querySelectorAll("a[href*='groth.lan.cmu.edu/camera']"), function(a){
     a.addEventListener("click", acknowledge);
   });
-  frame(); events();
-  setInterval(frame,15000); setInterval(events,15000); setInterval(status,5000);
+  _prReady(function(origin){
+    BASE=origin+"/akdeniz/";
+    frame(); events();
+    setInterval(frame,15000); setInterval(events,15000); setInterval(status,5000);
+  });
 }
 
 // ---------- cluster jobs ----------
@@ -928,13 +941,16 @@ function startClusterJobs(opts){
       .then(function(d){ renderTok(d); })
       .catch(function(){});
   }
-  tickJobs();
-  setInterval(tickJobs, 60000);
-  // Ages in the cluster card drift between polls just like the header's does.
-  setInterval(function(){ if(lastJobs) renderJobs(lastJobs); }, 15000);
-  if(opts.pollTok!==false && document.getElementById("tokwrap")){
-    tickTok();
-    setInterval(tickTok, 30000);
-  }
+  _prReady(function(origin){
+    JOBS_SRC=origin+"/akdeniz/jobs.json";
+    TOK_SRC=origin+"/akdeniz/metrics.json";
+    tickJobs();
+    setInterval(tickJobs, 60000);
+    setInterval(function(){ if(lastJobs) renderJobs(lastJobs); }, 15000);
+    if(opts.pollTok!==false && document.getElementById("tokwrap")){
+      tickTok();
+      setInterval(tickTok, 30000);
+    }
+  });
   return {updateTok: renderTok};
 }

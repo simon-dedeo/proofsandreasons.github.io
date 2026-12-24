@@ -288,6 +288,7 @@
 </footer>
 
 </div>
+<script src="host-pick.js"></script>
 <script>
 /* The grid is generated, not hardcoded, because months keep being added. It
    reads the public index ganesha publishes (CORS-enabled; the index
@@ -407,8 +408,11 @@
         sumEl.textContent = "index unreachable \u2014 ganesha may be down";
       });
   }
-  poll();
-  setInterval(poll, 60000);
+  PR_HOST.ready(function (origin) {
+    IDX = origin + "/reddit-archive/dumps-2022-index.json";
+    poll();
+    setInterval(poll, 60000);
+  });
 })();
 </script>
 </body>

@@ -146,9 +146,10 @@
     <div><a href="https://sites.santafe.edu/~simon/hours.html">recent hours ↗</a> · <a href="https://sites.santafe.edu/~simon/spot_fit.pdf">window-spot method ↗</a> · <a href="https://sites.santafe.edu/~simon/lavender_flash.pdf">lavender flash ↗</a> · <a href="/akdeniz.html">akdeniz host monitor</a> · <a href="/wright.html">wright host monitor</a> · <a href="/ganesha.html">ganesha host monitor</a> · <a href="/reddit-archive.html">reddit archive</a> · <a href="/lesswrong-archive.html">lesswrong archive</a> · <a href="https://proofsandreasons.io/">proofsandreasons.io</a></div>
   </footer>
 </div>
+<script src="host-pick.js"></script>
 <script>
 const SANTAFE = "https://sites.santafe.edu/~simon/";
-const GANESHA = "https://photos.proofsandreasons.io/";   // big image assets: live sky + golden peak
+let GANESHA = "https://photos.proofsandreasons.io/";   // big image assets: live sky + golden peak (ganesha or ekphrasis mirror)
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
 
 function tick(){
@@ -330,8 +331,11 @@ function render(d){
   $('#heroStats').innerHTML=[c.text,(c.tempF!=null?c.tempF+'°':null),(c.cloud!=null?'cloud '+c.cloud+'%':null)].filter(Boolean).join(' &nbsp;·&nbsp; ');
 }
 
-refreshImages(); loadData(); loadSky();
-setInterval(()=>{ loadData(); loadSky(); refreshImages(); }, 60000);
+PR_HOST.ready(origin => {
+  GANESHA = origin + "/";
+  refreshImages(); loadData(); loadSky();
+  setInterval(() => { loadData(); loadSky(); refreshImages(); }, 60000);
+});
 </script>
 </body>
 </html>

@@ -359,6 +359,7 @@ say the mention carries mathematical weight, and nothing on this page checks the
 </div>
 <div id="tip" hidden></div>
 
+<script src="host-pick.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
 (function(){
@@ -398,7 +399,7 @@ function hideTip(){ tip.hidden = true; }
    ===================================================================== */
 var blocks = {}, pendingB = {}, shards = {}, pendingS = {}, manifest = null, pendingM = null;
 window.ALP = { n:function(b, data){ blocks[b] = data; }, ac:function(key, rows){ shards[key] = rows; }, acm:function(m){ manifest = m; } };
-function loadScript(url){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = url; s.async = true; s.onload = function(){ res(); }; s.onerror = function(){ rej(new Error('could not load ' + url)); }; document.head.appendChild(s); }); }
+function loadScript(url){ return PR_HOST.ready(function(){ return new Promise(function(res, rej){ var u = PR_HOST.url(url), s = document.createElement('script'); s.src = u; s.async = true; s.onload = function(){ res(); }; s.onerror = function(){ rej(new Error('could not load ' + u)); }; document.head.appendChild(s); }); }); }
 function getBlock(b){ if (blocks[b]) return Promise.resolve(blocks[b]); if (!pendingB[b]) pendingB[b] = loadScript(DATA + 'n/' + b + '.js').then(function(){ return blocks[b]; }); return pendingB[b]; }
 function getNode(id){ return getBlock(Math.floor(id / BLOCK)).then(function(B){ var r = B.d[id % BLOCK];
   return {id:id, name:r[0], kind:r[1], file:B.f[r[2]], line:r[3], dist:r[4], nUses:r[5], nUsers:r[6], pred:r[7], uses:r[8], users:r[9], sig:r[10], tok:r[11], bits:r[12], sbits:r[13], bbits:r[14], abits:r[15], stok:r[16], atok:r[17]}; }); }
